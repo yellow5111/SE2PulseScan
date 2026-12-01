@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)Shared\*.cs" LinkBase="Shared" />
-    <PackageReference Include="Lib.Harmony" Version="2.3.6" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" />
     <Reference Include="$(Game2)\Game2.*.dll;$(Game2)\VRage.*.dll;$(Game2)\Avalonia*.dll;$(Game2)\Vortice.*.dll;$(Game2)\NoAlloq.dll;$(Game2)\SpaceEngineers2.dll" Exclude="$(Game2)\*.Generator.dll;$(Game2)\*Tests.dll;$(Game2)\*Testing.dll" Private="false" />
   </ItemGroup>
 
