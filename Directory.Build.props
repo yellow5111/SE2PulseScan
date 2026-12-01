@@ -1,0 +1,40 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)Directory.Build.props.user" Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.props.user')" />
+
+  <PropertyGroup Condition="'$(Game2)' == '' and '$(SE2Bin)' != ''">
+    <Game2>$(SE2Bin)</Game2>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Game2)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">
+    <Game2>$(registry:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 1133870@InstallLocation)\Game2</Game2>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>annotations</Nullable>
+    <NoWarn>$(NoWarn);CS8632;MSB3246;MSB3277;CS0618;CS0162;CS0168;CS0219;CS0414;CS0649;CS0169</NoWarn>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\*.cs" LinkBase="Shared" />
+    <PackageReference Include="Lib.Harmony" Version="2.3.6" />
+    <Reference Include="$(Game2)\Game2.*.dll;$(Game2)\VRage.*.dll;$(Game2)\Avalonia*.dll;$(Game2)\Vortice.*.dll;$(Game2)\NoAlloq.dll;$(Game2)\SpaceEngineers2.dll" Exclude="$(Game2)\*.Generator.dll;$(Game2)\*Tests.dll;$(Game2)\*Testing.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckGame2" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(Game2)\Game2.Client.dll')" Text="Game2 path not found: '$(Game2)'. Set Game2 or SE2Bin." />
+  </Target>
+
+  <Target Name="DetectGame2Version" BeforeTargets="CoreCompile">
+    <GetAssemblyIdentity AssemblyFiles="$(Game2)\Game2.Client.dll">
+      <Output TaskParameter="Assemblies" ItemName="Game2Identity" />
+    </GetAssemblyIdentity>
+    <PropertyGroup>
+      <Game2Version>%(Game2Identity.Version)</Game2Version>
+      <DefineConstants Condition="$(Game2Version.StartsWith('4.0.'))">$(DefineConstants);SE2_40</DefineConstants>
+    </PropertyGroup>
+    <Message Importance="high" Text="$(MSBuildProjectName): SE2 $(Game2Version)" />
+  </Target>
+</Project>

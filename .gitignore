@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+*.user
+build.log
+errors.txt
+errs.py
+.vs/
