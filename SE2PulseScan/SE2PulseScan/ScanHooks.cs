@@ -336,11 +336,11 @@ internal static class ScanHooks
 
 	internal static bool VanillaOreMarkerPrefix()
 	{
-		if (Tuning.HideVanillaOreMarkers < 0.5f)
+		if (Tuning.HideOreDetectorMarkers < 0.5f)
 		{
 			return true;
 		}
-		Once("vanillaore", "Vanilla ore detector marker suppressed (HideVanillaOreMarkers = 1)");
+		Once("vanillaore", "Vanilla ore detector marker suppressed (HideOreDetectorMarkers = 1)");
 		return false;
 	}
 

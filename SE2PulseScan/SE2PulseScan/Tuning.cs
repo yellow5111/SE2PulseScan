@@ -39,7 +39,7 @@ internal static class Tuning
 
 	public static float RevealSeconds = 12f;
 
-	public static float HideVanillaOreMarkers = 1f;
+	public static float HideOreDetectorMarkers = 0f;
 
 	public static float OutlineGlowDistance = 120f;
 
