@@ -33,7 +33,7 @@
     </GetAssemblyIdentity>
     <PropertyGroup>
       <Game2Version>%(Game2Identity.Version)</Game2Version>
-      <DefineConstants Condition="$(Game2Version.StartsWith('4.0.'))">$(DefineConstants);SE2_40</DefineConstants>
+      <DefineConstants Condition="$(Game2Version.StartsWith('4.0.')) Or $(Game2Version.StartsWith('4.1.'))">$(DefineConstants);SE2_40</DefineConstants>
     </PropertyGroup>
     <Message Importance="high" Text="$(MSBuildProjectName): SE2 $(Game2Version)" />
   </Target>
